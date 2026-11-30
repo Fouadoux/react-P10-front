@@ -153,7 +153,17 @@ L'interface suit la maquette Figma le plus fidèlement possible (polices Manrope
 - **Valeurs saisies en 12 px gris** (fenêtres et « Mon compte ») : elles ressemblent à du texte d'exemple, donc un champ rempli se distingue mal d'un champ vide, et le texte est petit.
 - **Texte d'invite de la fenêtre IA en 10 px** : trop petit pour être lu confortablement.
 - **Bouton grisé** (texte `#9ca3af` sur `#e5e7eb`, contraste d'environ 2 pour 1) : les boutons désactivés sont exemptés de l'exigence AA, mais rien n'explique à l'utilisateur pourquoi le bouton est grisé.
-- **Contrastes** : les couleurs de texte des badges de statut de la maquette (`#ef4444`, `#e08d00`, `#27ae60`, `#d3590b`) donnent entre 2,3 et 3,4 de contraste sur leur fond, sous les 4,5 exigés par WCAG AA. Elles ont été assombries (`#cd1212`, `#996000`, `#1d8248`, `#af4a09`) et les fonds suivent la maquette. Le texte orange `#d3590b` des puces, des liens et du menu, et le texte blanc sur les boutons orange, restent sous le seuil.
+- **Contrastes** : règle suivie, le contraste est corrigé quand il empêche de lire une information ; la couleur de la marque n'est pas changée sans l'accord du designer.
+  - **Badges de statut et « Propriétaire » (corrigés)** : les couleurs de texte de la maquette (`#ef4444`, `#e08d00`, `#27ae60`, `#d3590b`) donnent entre 2,3 et 3,4 de contraste sur leur fond, sous les 4,5 exigés par WCAG AA. Le statut d'une tâche est une information : ces textes ont été assombris dans la même teinte (`#cd1212`, `#996000`, `#1d8248`, `#af4a09`), les fonds suivent la maquette.
+  - **Orange de la marque `#d3590b` (conservé, correctif proposé)** : utilisé pour les liens, le menu, les puces de vue et le fond des boutons orange (texte blanc). Il reste sous le seuil AA de 4,5 pour du texte de taille normale :
+
+    | Fond | `#d3590b` (maquette) | `#af4a09` (proposé) |
+    | --- | --- | --- |
+    | Blanc (liens ; texte blanc sur bouton orange) | 4,04 ❌ | 5,52 ✅ |
+    | Gris très clair `#f9fafb` (page de connexion) | 3,86 ❌ | 5,28 ✅ |
+    | Orange clair `#ffe8d9` (puce active) | 3,42 ❌ | 4,68 ✅ |
+
+    Correctif proposé, en attente de validation du designer : passer `--color-brand-dark-orange` à `#af4a09` dans `src/app/globals.css` (une ligne ; cette teinte est déjà celle du texte « Propriétaire »). Tant qu'il n'est pas validé, un audit WAVE ou axe signale ces contrastes ; ce sont les seules erreurs restantes (audit axe-core du 30/11/2026 sur toutes les pages, à 1440, 768 et 375 px).
 - **Marges incohérentes** : dans la maquette, les colonnes du Kanban commencent à x=70, les panneaux à 100 ou 112 px, avec des largeurs de 1215 ou 1240 px selon l'écran. Le site ne reprend pas ces largeurs au niveau des pages (un essai a décentré le tableau de bord) : il garde un conteneur centré avec 100 px de marge, et seules les valeurs internes des composants (polices, tailles, espacements, couleurs) suivent la maquette. Les colonnes du Kanban ne font donc pas exactement 419 px.
 - **Ordre « Nom, Prénom »** dans « Mon compte », appliqué comme dans la maquette (l'usage courant est l'inverse).
 - **Fenêtre IA** : la maquette n'a pas de texte d'explication, il a été retiré. La zone de saisie (494 px) est plus large que le formulaire (452 px) et déborde grâce à des marges négatives.
@@ -169,7 +179,7 @@ Le survol, le focus, l'affichage mobile, et la liste de tâches générées par 
 
 - [x] **Vue Calendrier** de la page projet, sur le mois en cours (sans maquette de la vue). Les tâches sans échéance et celles d'un autre mois sont signalées sous la grille ; la navigation vers un autre mois n'existe pas.
 - [ ] **Responsive** (ordinateur, tablette, mobile) : peu de points de rupture et beaucoup de largeurs fixes (menu, tableau de bord, page projet).
-- [ ] **Audit d'accessibilité** : contrastes (orange `#d3590b` avec du texte blanc, certains gris), gestion du focus dans les modales imbriquées, bouton grisé qui n'explique pas pourquoi.
+- [ ] **Audit d'accessibilité** : passer le plugin WAVE ; seules les erreurs de contraste de l'orange de la marque doivent rester (voir « Écarts avec la maquette »). À vérifier aussi : gestion du focus dans les modales imbriquées, bouton grisé qui n'explique pas pourquoi.
 - [ ] **Tester dans le navigateur** la page « Mon compte » et la génération par IA avec un vrai fournisseur.
 - [ ] Le lien « Mot de passe oublié ? » de la page de connexion mène à `/forgot-password`, qui n'existe pas.
 - [ ] Supprimer `public/images/login-cover.jpg`, qui n'est plus utilisée.
