@@ -52,7 +52,7 @@ const CreateProjectForm = ({ onSuccess }: CreateProjectFormProps) => {
                 mutedValue
             />
             {state.message && <p role="alert" className="text-red-500">{state.message}</p>}
-            <Button label="Ajouter un projet" type="submit" disabled={isPending || !canSubmit} widthClassName="w-[181px]" />
+            <Button label="Ajouter un projet" type="submit" disabled={isPending || !canSubmit} widthClassName="w-full sm:w-[181px]" />
         </form>
     )
 }

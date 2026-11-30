@@ -24,7 +24,7 @@ const ProjectCard = ({ project, progress }: ProjectCardProps) => {
     const otherMembers = project.members.filter(member => member.userId !== project.ownerId)
 
     return (
-        <article className="relative flex min-h-[351px] flex-col justify-between gap-6 rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-[34px] py-[30px]">
+        <article className="relative flex flex-col justify-between gap-6 rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-6 py-6 md:min-h-[351px] md:px-[34px] md:py-[30px]">
             <div className="flex flex-col gap-2">
                 <h2 className="font-heading text-lg font-semibold leading-[1.25] text-neutral-grey-800">
                     {/* Stretched link: the whole card is clickable, but only the title is read as a link */}

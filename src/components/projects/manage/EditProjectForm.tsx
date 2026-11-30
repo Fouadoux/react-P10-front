@@ -49,7 +49,7 @@ const EditProjectForm = ({ project, onSuccess, children }: EditProjectFormProps)
             </form>
             {children}
             {state.message && <p role="alert" className="text-red-500">{state.message}</p>}
-            <Button label="Enregistrer" type="submit" form={formId} disabled={isPending || !canSubmit} widthClassName="w-[181px]" />
+            <Button label="Enregistrer" type="submit" form={formId} disabled={isPending || !canSubmit} widthClassName="w-full sm:w-[181px]" />
         </div>
     )
 }

@@ -25,8 +25,8 @@ type ProjectTaskCardProps = {
  */
 const ProjectTaskCard = ({ task, people, currentUserId }: ProjectTaskCardProps) => {
     return (
-        <article className="relative flex flex-col gap-6 rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-8 pt-8">
-            <div className="absolute right-8 top-8">
+        <article className="relative flex flex-col gap-6 rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-5 pt-6 md:px-8 md:pt-8">
+            <div className="absolute right-5 top-6 md:right-8 md:top-8">
                 <TaskMenu task={task} people={people} />
             </div>
             <div className="flex flex-col gap-4 pr-16">

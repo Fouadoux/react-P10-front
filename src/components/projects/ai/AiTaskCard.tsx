@@ -35,7 +35,7 @@ const AiTaskCard = ({ task, onChange, onDelete }: AiTaskCardProps) => {
     const label = isBlank(task.title) ? 'sans titre' : task.title
 
     return (
-        <li className="flex flex-col gap-4 rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-10 py-[25px]">
+        <li className="flex flex-col gap-4 rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-5 py-[25px] md:px-10">
             {isEditing ? (
                 <div className="flex flex-col gap-4">
                     <TextField label="Titre*" name="title" type="text" value={task.title} onChange={title => onChange({ title })} />

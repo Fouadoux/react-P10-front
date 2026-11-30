@@ -20,7 +20,7 @@ const ProjectContributors = ({ project }: ProjectContributorsProps) => {
     const peopleCount = otherMembers.length + 1
 
     return (
-        <section aria-label="Contributeurs" className="flex flex-wrap items-center justify-between gap-4 rounded-[10px] bg-neutral-grey-200/60 px-[40px] py-5">
+        <section aria-label="Contributeurs" className="flex flex-wrap items-center justify-between gap-4 rounded-[10px] bg-neutral-grey-200/60 px-5 py-5 md:px-[40px]">
             <h2 className="flex items-baseline gap-2 font-heading text-lg font-semibold text-neutral-grey-800">
                 Contributeurs
                 <span className="font-body text-base font-normal text-neutral-grey-500">{peopleCount} {peopleCount > 1 ? 'personnes' : 'personne'}</span>

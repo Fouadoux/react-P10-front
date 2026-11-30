@@ -38,7 +38,7 @@ const FilterableProjectTasks = ({ tasks, people, currentUserId, today }: Filtera
     const isFiltering = query !== '' || status !== 'ALL'
 
     return (
-        <section className="flex flex-col gap-[41px] rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-[59px] py-10">
+        <section className="flex flex-col gap-8 rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-5 py-8 md:px-10 lg:gap-[41px] lg:px-[59px] lg:py-10">
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-col gap-1">
                     <h2 className="font-heading text-lg font-semibold text-neutral-grey-800">Tâches</h2>
@@ -53,7 +53,7 @@ const FilterableProjectTasks = ({ tasks, people, currentUserId, today }: Filtera
                     <div className="w-[152px]">
                         <StatusFilterSelect value={status} onChange={setStatus} />
                     </div>
-                    <div className="w-[283px] max-w-full">
+                    <div className="w-full sm:w-[283px]">
                         <TaskSearch value={query} onChange={setQuery} />
                     </div>
                 </div>

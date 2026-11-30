@@ -25,7 +25,7 @@ const FilterableTasks = ({ tasks }: FilterableTasksProps) => {
     const visibleTasks = filterTasksByQuery(tasks,query)
 
     return (
-        <section className="flex flex-col gap-8 rounded-[10px] border border-neutral-grey-200 bg-neutral-white p-[54px]">
+        <section className="flex flex-col gap-8 rounded-[10px] border border-neutral-grey-200 bg-neutral-white p-5 md:p-10 lg:p-[54px]">
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-col gap-1">
                     <h2 className="text-xl text-neutral-grey-950">Mes tâches assignées</h2>
