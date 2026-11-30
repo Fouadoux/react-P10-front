@@ -29,7 +29,7 @@ export default function RegisterPage() {
             </section>
             {/* The photo is the background of the whole page; the form section above covers its left part */}
             <div className="absolute inset-0 hidden lg:block">
-                <Image src="/images/register-cover.png" alt="" fill sizes="100vw" className="object-cover" priority />
+                <Image src="/images/register-cover.png" alt="" fill sizes="(min-width: 1024px) 100vw, 1px" className="object-cover" priority />
             </div>
         </main>
     )
