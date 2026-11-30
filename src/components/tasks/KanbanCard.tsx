@@ -17,7 +17,7 @@ type KanbanCardProps = {
  * @returns the task card (an `<article>`)
  */
 const KanbanCard = ({task}: KanbanCardProps) => (
-    <article className="flex flex-col items-start gap-4 rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-10 py-8">
+    <article className="flex flex-col items-start gap-4 rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-5 py-6 md:px-10 md:py-8">
         <div className="flex w-full items-start justify-between gap-4">
             <h3 className="text-base font-medium text-neutral-grey-950">{task.title}</h3>
             <span className={`shrink-0 rounded-full px-3 py-1 text-xs ${STATUS_CLASSES[task.status]}`}>

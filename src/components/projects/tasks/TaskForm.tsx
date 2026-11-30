@@ -114,7 +114,7 @@ const TaskForm = ({ action, projectId, taskId, people, initialValues = EMPTY_VAL
             </fieldset>
 
             {state.message && <p role="alert" className="text-red-500">{state.message}</p>}
-            <Button label={submitLabel} type="submit" disabled={isPending || !canSubmit} widthClassName={taskId ? 'w-[244px]' : 'w-[181px]'} />
+            <Button label={submitLabel} type="submit" disabled={isPending || !canSubmit} widthClassName={taskId ? 'w-full sm:w-[244px]' : 'w-full sm:w-[181px]'} />
         </form>
     )
 }

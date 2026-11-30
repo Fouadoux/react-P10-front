@@ -149,7 +149,7 @@ L'interface suit la maquette Figma le plus fidèlement possible (polices Manrope
 
 ### Choix de la maquette appliqués malgré leurs défauts
 
-- **Responsive** : la maquette n'existe qu'en 1440 px, alors que le cahier des charges demande un site entièrement responsive. Les marges fixes de 100 px et les largeurs fixes (boutons de 181 et 244 px, fenêtre IA de 494 px) cassent sur tablette et mobile. C'est le point le plus risqué.
+- **Responsive** : la maquette n'existe qu'en 1440 px, alors que le cahier des charges demande un site entièrement responsive. Les valeurs de la maquette (marges de 100 px, boutons de 181, 242 et 244 px, menu de 248 px par onglet) s'appliquent à partir de 1024 px (`lg:`). En dessous, les marges et les espacements se réduisent, les boutons des formulaires prennent toute la largeur, les cartes de tâches passent sur une colonne et le menu n'affiche plus que les icônes (le libellé reste lu par les lecteurs d'écran). Le calendrier défile horizontalement sur mobile. Ces adaptations n'ont pas de maquette. Vérifié sans débordement à 320, 375, 768, 1024 et 1440 px.
 - **Valeurs saisies en 12 px gris** (fenêtres et « Mon compte ») : elles ressemblent à du texte d'exemple, donc un champ rempli se distingue mal d'un champ vide, et le texte est petit.
 - **Texte d'invite de la fenêtre IA en 10 px** : trop petit pour être lu confortablement.
 - **Bouton grisé** (texte `#9ca3af` sur `#e5e7eb`, contraste d'environ 2 pour 1) : les boutons désactivés sont exemptés de l'exigence AA, mais rien n'explique à l'utilisateur pourquoi le bouton est grisé.
@@ -173,12 +173,12 @@ L'interface suit la maquette Figma le plus fidèlement possible (polices Manrope
 
 ### Non vérifié
 
-Le survol, le focus, l'affichage mobile, et la liste de tâches générées par l'IA affichée à l'écran (elle demande une vraie génération).
+Le survol, le focus, et la liste de tâches générées par l'IA affichée à l'écran (elle demande une vraie génération).
 
 ## Ce qu'il reste à faire
 
 - [x] **Vue Calendrier** de la page projet, sur le mois en cours (sans maquette de la vue). Les tâches sans échéance et celles d'un autre mois sont signalées sous la grille ; la navigation vers un autre mois n'existe pas.
-- [ ] **Responsive** (ordinateur, tablette, mobile) : peu de points de rupture et beaucoup de largeurs fixes (menu, tableau de bord, page projet).
+- [x] **Responsive** (ordinateur, tablette, mobile) : vérifié à 320, 375, 768, 1024 et 1440 px.
 - [ ] **Audit d'accessibilité** : passer le plugin WAVE ; seules les erreurs de contraste de l'orange de la marque doivent rester (voir « Écarts avec la maquette »). À vérifier aussi : gestion du focus dans les modales imbriquées, bouton grisé qui n'explique pas pourquoi.
 - [ ] **Tester dans le navigateur** la page « Mon compte » et la génération par IA avec un vrai fournisseur.
 - [ ] Le lien « Mot de passe oublié ? » de la page de connexion mène à `/forgot-password`, qui n'existe pas.

@@ -63,7 +63,7 @@ const AccountForm = ({ user }: AccountFormProps) => {
             {state.message && <p role="alert" className="text-red-700">{state.message}</p>}
             {state.success && <p role="status" className="text-green-700">Vos informations ont bien été modifiées.</p>}
             <div>
-                <Button label="Modifier les informations" type="submit" disabled={isPending || !canSubmit} widthClassName="w-[242px]" />
+                <Button label="Modifier les informations" type="submit" disabled={isPending || !canSubmit} widthClassName="w-full sm:w-[242px]" />
             </div>
         </form>
     )

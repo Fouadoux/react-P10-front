@@ -24,7 +24,7 @@ type ButtonProps = {
  * @param props see {@link ButtonProps}
  * @returns the `<button>`
  */
-const Button = ({ label, onClick, type = 'button', disabled, form, widthClassName = 'px-[74px]' }: ButtonProps) => (
+const Button = ({ label, onClick, type = 'button', disabled, form, widthClassName = 'px-8 sm:px-[74px]' }: ButtonProps) => (
   <button
     type={type}
     form={form}

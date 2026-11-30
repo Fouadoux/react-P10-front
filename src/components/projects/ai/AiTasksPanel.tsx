@@ -103,7 +103,7 @@ const AiTasksPanel = ({ projectId, onClose, onHasTasksChange }: AiTasksPanelProp
                         <input type="hidden" name="tasks" value={JSON.stringify(tasks)} />
                         {addState.message && <p role="alert" className="text-red-700">{addState.message}</p>}
                         {!canAdd && <p id="ai-add-hint" className="text-sm text-neutral-grey-800">Chaque tâche doit avoir un titre, une description et une échéance.</p>}
-                        <Button label="+ Ajouter les tâches" type="submit" disabled={isAdding || !canAdd} widthClassName="w-[181px]" />
+                        <Button label="+ Ajouter les tâches" type="submit" disabled={isAdding || !canAdd} widthClassName="w-full sm:w-[181px]" />
                     </form>
                 </section>
             )}
