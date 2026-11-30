@@ -1,11 +1,17 @@
 import Link from 'next/link'
 import Logo from '@/components/ui/Logo'
 
+/** Title of the browser tab for the 404 page. */
 export const metadata = { title: 'Page introuvable - Abricot' }
 
-// Shown for an unknown URL and whenever a page calls notFound() (e.g. a project that does not exist).
-// It sits outside the logged-in layout on purpose: the visitor may not be logged in, so there is no menu here.
-// Server component: nothing in it needs the browser.
+/**
+ * Shown for an unknown URL and whenever a page calls notFound() (e.g. a project that does not exist):
+ * logo, "404", a short explanation and a "Retour au tableau de bord" link.
+ * It sits outside the logged-in layout on purpose: the visitor may not be logged in, so there is no menu here.
+ * Server component: nothing in it needs the browser.
+ *
+ * @returns the whole 404 page (`<main>`)
+ */
 export default function NotFound() {
     return (
         <main className="flex min-h-screen flex-col items-center justify-between bg-neutral-grey-50 px-6 py-[55px]">

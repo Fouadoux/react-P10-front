@@ -5,7 +5,13 @@ import type { UserSummary } from '@/types'
  *
  * @param user a user (the logged-in one, or a project member), or null if none.
  *             Only name and email are read, so both User and UserSummary fit.
- * @returns    the initials in upper case, never an empty string
+ * @returns    the initials in upper case, never an empty string ("?" when there is nothing to use)
+ *
+ * @example
+ * getInitials({ name: 'Alice Marie Dupont', email: 'alice@mail.com' }) // 'AD'
+ * getInitials({ name: 'alice', email: 'alice@mail.com' })              // 'A'
+ * getInitials({ name: null, email: 'bob@mail.com' })                   // 'B'
+ * getInitials(null)                                                    // '?'
  */
 export const getInitials = (user: Pick<UserSummary, 'name' | 'email'> | null): string => {
     if (!user) return '?'

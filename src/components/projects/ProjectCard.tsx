@@ -3,13 +3,22 @@ import Link from 'next/link'
 import type { Project } from '@/types'
 import { getInitials } from '@/lib/users/initials'
 
+/** Props of {@link ProjectCard}. */
 type ProjectCardProps = {
+    /** The project to show, as returned by GET /projects. */
     project: Project;
+    /** How many of the project's tasks are done, as computed by getProjectProgress. */
     progress: { done: number; total: number; percent: number }
 }
 
-// A project of the "Mes projets" page: name, description, progress bar and team.
-// Sizes come from the mockup: 380x351 card, 34px/30px padding, blocks spaced by 56px.
+/**
+ * A project of the "Mes projets" page: name, description, progress bar and team.
+ * Sizes come from the mockup: 380x351 card, 34px/30px padding, blocks spaced by 56px.
+ * The whole card links to the project page.
+ *
+ * @param props see {@link ProjectCardProps}
+ * @returns the project card (an `<article>`)
+ */
 const ProjectCard = ({ project, progress }: ProjectCardProps) => {
     // The owner is shown first with a "Propriétaire" tag; the other members follow
     const otherMembers = project.members.filter(member => member.userId !== project.ownerId)

@@ -1,18 +1,25 @@
 import Image from 'next/image'
 import type { ProjectView } from '@/lib/projects/view'
 
+/** Classes shared by the two chips (the background, which marks the chosen view, is added per chip). */
 const chipClassName =
     'flex cursor-pointer items-center gap-2 rounded-[8px] px-4 py-[14px] text-sm leading-[17px] text-brand-dark-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark-orange'
 
+/** Props of {@link ProjectViewChips}. */
 type ProjectViewChipsProps = {
-    // The view currently on screen
+    /** The view currently on screen */
     view: ProjectView
-    // Called with the view the user clicked on
+    /** Called with the view the user clicked on */
     onChange: (view: ProjectView) => void
 }
 
-// "Liste / Calendrier" chips of the task panel, as in the mockup.
-// Two toggle buttons: `aria-pressed` tells screen readers which view is on.
+/**
+ * "Liste / Calendrier" chips of the task panel, as in the mockup.
+ * Two toggle buttons: `aria-pressed` tells screen readers which view is on.
+ *
+ * @param props see {@link ProjectViewChipsProps}
+ * @returns the group of two chips
+ */
 const ProjectViewChips = ({ view, onChange }: ProjectViewChipsProps) => (
     <div role="group" aria-label="Affichage des tâches" className="flex gap-2.5">
         <button

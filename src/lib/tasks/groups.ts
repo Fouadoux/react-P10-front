@@ -1,6 +1,6 @@
 import type { Task, TaskStatus } from '@/types'
 
-// The three Kanban columns: one list of tasks per status (cancelled tasks have no column)
+/** The three Kanban columns: one list of tasks per status (cancelled tasks have no column). */
 export type KanbanColumns = Record<Exclude<TaskStatus, 'CANCELLED'>, Task[]>
 
 /**
@@ -24,7 +24,7 @@ export const getTasksOfMonth = <T extends { dueDate: string | null }>(tasks: T[]
  * Splits tasks into the three Kanban columns according to their status.
  *
  * @param tasks the tasks to split
- * @returns     one list per column, each keeping the order it had in `tasks`
+ * @returns     one list per column, each keeping the order it had in `tasks` (cancelled tasks are dropped)
  */
 export const groupTasksByStatus = (tasks: Task[]): KanbanColumns => {
     return {

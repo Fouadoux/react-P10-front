@@ -2,16 +2,19 @@ import type { ApiResponse } from '@/types'
 import { getToken } from '@/lib/auth/session';
 import { redirect } from 'next/navigation';
 
-// Read on the server only: no NEXT_PUBLIC_ prefix, so the browser never sees this URL
+/** Base URL of the backend. Read on the server only: no NEXT_PUBLIC_ prefix, so the browser never sees this URL. */
 const API_URL = process.env.API_URL
 
 /**
  * Calls the Abricot back-end and returns its JSON envelope.
+ * Sends JSON (Content-Type: application/json) and, when a token is given, the header "Authorization: Bearer <token>".
+ * Never throws: a missing API_URL, an answer that is not JSON or a network error all give a fabricated ApiError.
  *
  * @param path  endpoint path, e.g. "/dashboard/stats"
  * @param token the user's JWT (from the session cookie), or null for public endpoints like /auth/login
- * @param init  fetch options (method, body...), optional
- * @returns     always an ApiResponse<T>: the back's own JSON, or a fabricated ApiError if the network fails
+ * @param init  fetch options (method, body...), optional; its headers are replaced by the ones above
+ * @returns     always an ApiResponse<T>: the back's own JSON (with the HTTP `status` added on failures),
+ *              or a fabricated ApiError if the network fails
  */
 export const apiFetch = async <T>(
     path: string,
@@ -47,6 +50,16 @@ export const apiFetch = async <T>(
     }
 }
 
+/**
+ * Calls the back-end as the logged-in user: same as apiFetch, with the JWT read from the session cookie.
+ * Server only (it reads the request's cookies).
+ *
+ * @param path endpoint path, e.g. "/projects"
+ * @param init fetch options (method, body...), optional
+ * @returns    the ApiResponse<T> of apiFetch, or an ApiError "Not logged in" (no request sent) when there is no cookie
+ * @throws     the redirect of next/navigation to /api/logout when the backend refuses the token (401):
+ *             the session cookie is cleared there, then the user lands on the login page
+ */
 export const authFetch = async <T>(path: string, init?: RequestInit): Promise<ApiResponse<T>> => {
     const token = await getToken()
     if (!token) return { success: false, message: 'Not logged in' }

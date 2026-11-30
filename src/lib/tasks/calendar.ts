@@ -1,7 +1,9 @@
 import { getTasksOfMonth } from '@/lib/tasks/groups'
 
-// One week of the calendar: always 7 cells, Monday first.
-// A cell is the day number (1 to 31), or null when the cell belongs to the previous / next month.
+/**
+ * One week of the calendar: always 7 cells, Monday first.
+ * A cell is the day number (1 to 31), or null when the cell belongs to the previous / next month.
+ */
 export type CalendarWeek = (number | null)[]
 
 /**
@@ -10,8 +12,11 @@ export type CalendarWeek = (number | null)[]
  * @param today any date of the month to display (passed in, not read here, so the function stays predictable)
  * @returns     the weeks of the month, each one with 7 cells, Monday first
  *
- * Example: November 2026 starts on a Sunday, so the first week is [null, null, null, null, null, null, 1]
- * and the last one is [30, null, null, null, null, null, null].
+ * @example
+ * // November 2026 starts on a Sunday, so the first week is [null, null, null, null, null, null, 1]
+ * // and the last one is [30, null, null, null, null, null, null].
+ * getMonthGrid(new Date(2026, 10, 15))
+ * // [[null, null, null, null, null, null, 1], [2, 3, 4, 5, 6, 7, 8], ..., [30, null, null, null, null, null, null]]
  */
 export const getMonthGrid = (today: Date): CalendarWeek[] => {
     // Le 1er du mois, et le nombre de jours du mois (28, 29, 30 ou 31)
@@ -47,6 +52,10 @@ export const getMonthGrid = (today: Date): CalendarWeek[] => {
  * @param tasks the tasks of the project
  * @param today any date of the month to display
  * @returns     the tasks of each day, keyed by day number (days without task have no entry)
+ *
+ * @example
+ * // today = November 15, 2026; tasks due on November 3, November 3 and December 1
+ * groupTasksByDay(tasks, today) // Map { 3 => [task1, task2] }
  */
 export const groupTasksByDay = <T extends { dueDate: string | null }>(tasks: T[], today: Date): Map<number, T[]> => {
     const tasksByDay = new Map<number, T[]>()

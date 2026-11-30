@@ -6,19 +6,30 @@ import type { DraftTask, GeneratedTask, GeneratedTaskStatus } from '@/lib/ai/sch
 import { isBlank } from '@/lib/forms/isBlank'
 import { formatDueDate, STATUS_LABELS } from '@/lib/tasks/labels'
 
+/** The statuses offered in the "Statut" dropdown of the edit mode (an AI task cannot be cancelled). */
 const STATUSES: GeneratedTaskStatus[] = ['TODO', 'IN_PROGRESS', 'DONE']
 
+/** Classes of the small grey "Supprimer" and "Modifier" buttons. */
 const linkButtonClass = 'flex cursor-pointer items-center gap-1 text-xs text-neutral-grey-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark-orange'
 
+/** Props of {@link AiTaskCard}. */
 type AiTaskCardProps = {
+    /** The task of the review list to show. */
     task: DraftTask
-    // Called with the fields that changed
+    /** Called with the fields that changed */
     onChange: (patch: Partial<GeneratedTask>) => void
+    /** Called by "Supprimer": removes the task from the review list. */
     onDelete: () => void
 }
 
-// One task of the review list: its text and a "Supprimer | Modifier" row, as in the mockup.
-// "Modifier" swaps the text for the fields. A task without a title (just added by hand) starts in edit mode.
+/**
+ * One task of the review list: its text and a "Supprimer | Modifier" row, as in the mockup.
+ * "Modifier" swaps the text for the fields. A task without a title (just added by hand) starts in edit mode.
+ * Client component: it holds the edit mode.
+ *
+ * @param props see {@link AiTaskCardProps}
+ * @returns the task card (an `<li>`)
+ */
 const AiTaskCard = ({ task, onChange, onDelete }: AiTaskCardProps) => {
     const [isEditing, setIsEditing] = useState<boolean>(isBlank(task.title))
     const label = isBlank(task.title) ? 'sans titre' : task.title

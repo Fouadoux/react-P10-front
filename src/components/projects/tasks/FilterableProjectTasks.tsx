@@ -10,19 +10,26 @@ import type { ProjectView } from '@/lib/projects/view'
 import { filterTasksByQuery, filterTasksByStatus, type StatusFilter } from '@/lib/tasks/search'
 import type { ProjectTask, UserSummary } from '@/types'
 
+/** Props of {@link FilterableProjectTasks}. */
 type FilterableProjectTasksProps = {
-    // Every task of the project, already sorted by priority
+    /** Every task of the project, already sorted by priority */
     tasks: ProjectTask[]
-    // The members of the project (needed by the "Modifier" modal of each task)
+    /** The members of the project (needed by the "Modifier" modal of each task) */
     people: UserSummary[]
-    // The logged-in user (null if unknown), passed on to the comments of each task
+    /** The logged-in user (null if unknown), passed on to the comments of each task */
     currentUserId: string | null
-    // The current date, read once on the server (the calendar shows the month of this date)
+    /** The current date, read once on the server (the calendar shows the month of this date) */
     today: Date
 }
 
-// "Tâches" panel of the project page: view chips, search box, status dropdown and the tasks
-// (as cards or as a calendar), filtered as the user types
+/**
+ * "Tâches" panel of the project page: view chips, search box, status dropdown and the tasks
+ * (as cards or as a calendar), filtered as the user types.
+ * Client component: it holds the chosen view, the typed search and the chosen status.
+ *
+ * @param props see {@link FilterableProjectTasksProps}
+ * @returns the tasks panel (a `<section>`), with a message when no task is left to show in the list view
+ */
 const FilterableProjectTasks = ({ tasks, people, currentUserId, today }: FilterableProjectTasksProps) => {
     const [view, setView] = useState<ProjectView>('list')
     const [query, setQuery] = useState<string>('')

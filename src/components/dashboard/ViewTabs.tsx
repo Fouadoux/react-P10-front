@@ -2,22 +2,34 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { DashboardView } from '@/lib/dashboard/view'
 
+/** One chip of the view tabs. */
 type Tab = {
+    /** The view this chip opens (also put in the URL) */
     view: DashboardView
+    /** Text of the chip */
     label: string
+    /** Path of the icon shown before the text, in /public */
     icon: string
 }
 
+/** The two chips, left to right: "Liste" then "Kanban". */
 const TABS: Tab[] = [
     { view: 'list', label: 'Liste', icon: '/icons/icon-list-orange.svg' },
     { view: 'kanban', label: 'Kanban', icon: '/icons/icon-kanban-orange.svg' },
 ]
 
+/** Props of {@link ViewTabs}. */
 type ViewTabsProps = {
+    /** The view currently shown: its chip gets the light orange background */
     activeView: DashboardView
 }
 
-// "Liste / Kanban" chips: each one is a link that puts the view in the URL (/dashboard?view=kanban)
+/**
+ * "Liste / Kanban" chips: each one is a link that puts the view in the URL (/dashboard?view=kanban)
+ *
+ * @param props see {@link ViewTabsProps}
+ * @returns the chips, inside a `<nav>`
+ */
 const ViewTabs = ({ activeView }: ViewTabsProps) => (
     <nav aria-label="Affichage des tâches" className="flex gap-2.5">
         {TABS.map(({ view, label, icon }) => {

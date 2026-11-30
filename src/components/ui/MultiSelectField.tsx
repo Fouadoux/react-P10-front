@@ -3,27 +3,43 @@
 import Image from 'next/image'
 import { useId, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react'
 
+/** One choice of a {@link MultiSelectField} (e.g. a project member). */
 export type MultiSelectOption = {
+    /** Value sent with the form when the option is ticked */
     id: string
+    /** Text shown next to the checkbox */
     label: string
 }
 
+/** Props of {@link MultiSelectField}. */
 type MultiSelectFieldProps = {
-    // Text above the field ("Assigné à :")
+    /** Text above the field ("Assigné à :") */
     label: string
-    // Name of the hidden inputs sent with the form: one per selected option, all with the same name
-    // (the Server Action reads them with formData.getAll(name))
+    /**
+     * Name of the hidden inputs sent with the form: one per selected option, all with the same name
+     * (the Server Action reads them with formData.getAll(name))
+     */
     name: string
+    /** Every choice of the list, in display order */
     options: MultiSelectOption[]
+    /** Ids of the ticked options */
     selectedIds: string[]
+    /** Called with the new list of ticked ids each time a box is ticked or unticked */
     onChange: (selectedIds: string[]) => void
-    // Shown while nothing is selected
+    /** Shown while nothing is selected */
     placeholder: string
 }
 
-// Dropdown that lets the user tick several options, as in the mockup ("Choisir un ou plusieurs collaborateurs").
-// A button opens a panel of native checkboxes: the keyboard (Tab, Space) and screen readers work out of the box.
-// The selection lives in the parent (selectedIds / onChange); the hidden inputs carry it to the form.
+/**
+ * Dropdown that lets the user tick several options, as in the mockup ("Choisir un ou plusieurs collaborateurs").
+ * A button opens a panel of native checkboxes: the keyboard (Tab, Space) and screen readers work out of the box.
+ * The selection lives in the parent (selectedIds / onChange); the hidden inputs carry it to the form.
+ * The button shows the placeholder, the single selected label, or "N collaborateurs".
+ * 'use client' because it holds the open/closed state of the panel and reacts to clicks and keys.
+ *
+ * @param props see {@link MultiSelectFieldProps}
+ * @returns the label, the hidden inputs, the opening button and (while open) the panel of checkboxes
+ */
 const MultiSelectField = ({ label, name, options, selectedIds, onChange, placeholder }: MultiSelectFieldProps) => {
     const [isOpen, setIsOpen] = useState<boolean>(false)
     const labelId = useId()
@@ -37,15 +53,16 @@ const MultiSelectField = ({ label, name, options, selectedIds, onChange, placeho
             : selectedOptions.length === 1 ? selectedOptions[0].label
                 : `${selectedOptions.length} collaborateurs`
 
+    /** Ticks the option if it was not selected, unticks it otherwise, and reports the new list to the parent */
     const toggle = (id: string) =>
         onChange(selectedIds.includes(id) ? selectedIds.filter(selectedId => selectedId !== id) : [...selectedIds, id])
 
-    // Close the panel when the focus goes somewhere else (Tab out, click elsewhere)
+    /** Close the panel when the focus goes somewhere else (Tab out, click elsewhere) */
     const closeWhenFocusLeaves = (event: FocusEvent<HTMLDivElement>) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false)
     }
 
-    // Escape closes the panel only: without this, the <dialog> around the form would close with it
+    /** Escape closes the panel only (and gives the focus back to the button): without this, the <dialog> around the form would close with it */
     const closeOnEscape = (event: KeyboardEvent<HTMLDivElement>) => {
         if (event.key !== 'Escape' || !isOpen) return
         event.preventDefault()

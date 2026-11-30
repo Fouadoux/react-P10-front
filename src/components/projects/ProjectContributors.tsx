@@ -2,11 +2,19 @@ import type { Project } from '@/types'
 import { getInitials } from '@/lib/users/initials'
 import { getDisplayName } from '@/lib/users/displayName'
 
+/** Props of {@link ProjectContributors}. */
 type ProjectContributorsProps = {
+    /** The project whose owner and members are listed. */
     project: Project
 }
 
-// Grey bar under the header: "Contributeurs, 3 personnes" and one chip per person (the owner first)
+/**
+ * Grey bar under the header: "Contributeurs, 3 personnes" and one chip per person (the owner first,
+ * with a "Propriétaire" tag).
+ *
+ * @param props see {@link ProjectContributorsProps}
+ * @returns the contributors bar (a `<section>`)
+ */
 const ProjectContributors = ({ project }: ProjectContributorsProps) => {
     const otherMembers = project.members.filter(member => member.userId !== project.ownerId)
     const peopleCount = otherMembers.length + 1

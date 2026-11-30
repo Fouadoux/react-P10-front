@@ -7,18 +7,34 @@ import { usePathname } from 'next/navigation'
 import Logo from '@/components/ui/Logo'
 import { logoutAction } from '@/app/actions/auth'
 
-// Tailwind classes taken from the mockup: shared shape + one look per state
+/**
+ * Tailwind classes taken from the mockup: shared shape + one look per state.
+ * This one is the shape shared by every navigation tab (size, corners, text).
+ */
 const itemBaseClass = 'flex w-62 items-center justify-center gap-4 whitespace-nowrap rounded-[10px] py-[27px] text-base'
+/** Look of the tab of the current page: black background, white text. */
 const itemActiveClass = 'bg-neutral-grey-950 text-neutral-white'
+/** Look of the other tabs: white background, orange text. */
 const itemInactiveClass = 'bg-neutral-white text-brand-dark-orange'
 
+/** Props of {@link NavItem}. */
 type NavItemProps = {
+    /** Page the tab opens; also used to know whether the tab is active */
     href: string
+    /** Text of the tab */
     label: string
+    /** Path of the icon shown while the tab is not active, in /public */
     icon: string
+    /** Path of the icon shown while the tab is active, in /public */
     activeIcon: string
 }
 
+/**
+ * A tab of the top navigation ("Tableau de bord", "Projets"): highlighted on its page and on the pages below it.
+ *
+ * @param props see {@link NavItemProps}
+ * @returns the tab, as a link
+ */
 const NavItem = ({ href, label, icon, activeIcon }: NavItemProps) => {
     const pathname = usePathname()
     // "/projects/42" must keep the "Projets" tab highlighted too
@@ -36,11 +52,20 @@ const NavItem = ({ href, label, icon, activeIcon }: NavItemProps) => {
     )
 }
 
+/** Props of {@link Menu}. */
 type MenuProps = {
-    // Letters shown in the avatar circle (see getInitials)
+    /** Letters shown in the avatar circle (see getInitials) */
     initials: string
 }
 
+/**
+ * Top bar of the logged-in pages: logo, the "Tableau de bord" and "Projets" tabs, and the avatar button
+ * that opens a small menu with "Mon compte" and "Se déconnecter".
+ * 'use client' because it reads the current URL and holds the open/closed state of the account menu.
+ *
+ * @param props see {@link MenuProps}
+ * @returns the page `<header>`
+ */
 const Menu = ({ initials }: MenuProps) => {
     const [open, setOpen] = useState<boolean>(false)
     // On "Mon compte" the avatar is filled in orange, like in the mockup

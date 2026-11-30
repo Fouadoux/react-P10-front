@@ -1,14 +1,25 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { SESSION_COOKIE } from '@/lib/auth/constants'
 
-// Pages reachable without being logged in
+/** Pages reachable without being logged in. */
 const PUBLIC_PATHS = ['/login', '/register']
 
-// Pages that only make sense for visitors: a logged-in user is sent to the dashboard instead
+/** Pages that only make sense for visitors: a logged-in user is sent to the dashboard instead. */
 const GUEST_ONLY_PATHS = ['/login', '/register']
 
-// Runs before every matching request. It only checks that the cookie EXISTS (a quick, optimistic filter):
-// the real verification happens later, when the page calls the back with the token.
+/**
+ * Next.js proxy (the file convention called "middleware" before Next.js 16): runs on the server before
+ * every request that matches `config.matcher`, and redirects according to the session cookie.
+ * - no session cookie on a protected page: redirect to /login
+ * - session cookie on /login or /register: redirect to /dashboard
+ * - otherwise: the request goes through unchanged
+ *
+ * It only checks that the cookie EXISTS (a quick, optimistic filter):
+ * the real verification happens later, when the page calls the back with the token.
+ *
+ * @param request the incoming request (its path and cookies are read)
+ * @returns       a redirect response, or NextResponse.next() to let the request through
+ */
 export function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl
     const hasSession = request.cookies.has(SESSION_COOKIE)
@@ -29,7 +40,11 @@ export function proxy(request: NextRequest) {
     return NextResponse.next()
 }
 
-// Skip static files and Next internals: the proxy would only slow them down
+/**
+ * Paths the proxy runs on: every path except the API routes (/api/...), Next internals
+ * (/_next/static, /_next/image), favicon.ico and the public /images and /icons folders.
+ * Static files and Next internals are skipped: the proxy would only slow them down.
+ */
 export const config = {
     matcher: ['/((?!api|_next/static|_next/image|favicon.ico|images|icons).*)'],
 }

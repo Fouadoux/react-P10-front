@@ -5,14 +5,24 @@ import TaskForm, { type TaskFormValues } from '@/components/projects/tasks/TaskF
 import ModalDialog from '@/components/ui/ModalDialog'
 import type { ProjectTask, UserSummary } from '@/types'
 
+/** Props of {@link EditTaskModal}. */
 type EditTaskModalProps = {
+    /** The task to edit. */
     task: ProjectTask
+    /** The people the task can be assigned to: the members of the project. */
     people: UserSummary[]
+    /** True while the modal is shown. */
     isOpen: boolean
+    /** Closes the modal: called when the user closes it and once the task is saved. */
     onClose: () => void
 }
 
-// "Modifier" modal of a task: the shared task form, filled with the task's current values
+/**
+ * "Modifier" modal of a task: the shared task form, filled with the task's current values
+ *
+ * @param props see {@link EditTaskModalProps}
+ * @returns the modal, with the task form inside
+ */
 const EditTaskModal = ({ task, people, isOpen, onClose }: EditTaskModalProps) => {
     const initialValues: TaskFormValues = {
         title: task.title,

@@ -1,18 +1,29 @@
+/** Props of {@link Button}. */
 type ButtonProps = {
+  /** Text of the button */
   label: string
+  /** Called when the button is clicked (not needed for a submit button) */
   onClick?: () => void
+  /** 'button' (default) does nothing by itself; 'submit' sends the form the button belongs to */
   type?: 'button' | 'submit'
+  /** Greys the button out and ignores clicks (e.g. while a form is being sent) */
   disabled?: boolean
-  // Id of the <form> to submit when the button is placed outside of it
+  /** Id of the <form> to submit when the button is placed outside of it */
   form?: string
-  // Horizontal size: the mockup fixes the width of some buttons (e.g. "w-[181px]"); by default the label sets it
+  /** Horizontal size: the mockup fixes the width of some buttons (e.g. "w-[181px]"); by default the label sets it */
   widthClassName?: string
 }
 
-// No 'use client': Button has no state of its own. It becomes a client component only
-// when it is imported from one (for example to receive an onClick).
-// Default type is 'button': a plain <button> inside a <form> would otherwise submit it by accident.
-// Disabled look from the mockup: light grey background, grey text.
+/**
+ * The dark button of the mockup.
+ * No 'use client': Button has no state of its own. It becomes a client component only
+ * when it is imported from one (for example to receive an onClick).
+ * Default type is 'button': a plain <button> inside a <form> would otherwise submit it by accident.
+ * Disabled look from the mockup: light grey background, grey text.
+ *
+ * @param props see {@link ButtonProps}
+ * @returns the `<button>`
+ */
 const Button = ({ label, onClick, type = 'button', disabled, form, widthClassName = 'px-[74px]' }: ButtonProps) => (
   <button
     type={type}

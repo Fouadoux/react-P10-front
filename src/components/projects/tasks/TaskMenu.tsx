@@ -5,20 +5,31 @@ import DeleteTaskModal from '@/components/projects/tasks/DeleteTaskModal'
 import EditTaskModal from '@/components/projects/tasks/EditTaskModal'
 import type { ProjectTask, UserSummary } from '@/types'
 
+/** Props of {@link TaskMenu}. */
 type TaskMenuProps = {
+    /** The task the menu acts on. */
     task: ProjectTask
+    /** The members of the project, passed on to the "Modifier" modal. */
     people: UserSummary[]
 }
 
+/** Classes of the "Modifier" and "Supprimer" items of the menu. */
 const menuItemClass = 'w-full cursor-pointer px-4 py-2 text-left text-sm text-neutral-grey-950 hover:bg-neutral-grey-50 focus-visible:bg-neutral-grey-50 focus-visible:outline-none'
 
-// The "…" button of a task card: a small menu with "Modifier" and "Supprimer", each opening its modal
+/**
+ * The "…" button of a task card: a small menu with "Modifier" and "Supprimer", each opening its modal
+ *
+ * @param props see {@link TaskMenuProps}
+ * @returns the "…" button, its menu when open, and the two modals
+ */
 const TaskMenu = ({ task, people }: TaskMenuProps) => {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false)
     // Which modal is open (only one at a time), or none
     const [openModal, setOpenModal] = useState<'edit' | 'delete' | null>(null)
+    /** Closes the open modal (a stable function, so the modals' effects do not run again on every render). */
     const closeModal = useCallback(() => setOpenModal(null), [])
 
+    /** Closes the menu and opens the modal of the clicked item. */
     const choose = (modal: 'edit' | 'delete') => {
         setIsMenuOpen(false)
         setOpenModal(modal)

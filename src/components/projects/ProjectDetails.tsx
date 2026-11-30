@@ -7,13 +7,20 @@ import { getCurrentUser } from '@/lib/auth/currentUser'
 import { getProject } from '@/lib/projects/api'
 import { getProjectPeople } from '@/lib/projects/people'
 
+/** Props of {@link ProjectDetails}. */
 type ProjectDetailsProps = {
-    // The dynamic part of the URL: /projects/<projectId>
+    /** The dynamic part of the URL: /projects/<projectId> */
     params: Promise<{ projectId: string }>
 }
 
-// Content of the project page. Reading the URL and the backend are request-time reads:
-// the page must render this component inside a <Suspense>.
+/**
+ * Content of the project page: header, contributors and tasks. Fetches the project and the logged-in user
+ * on the server, and shows the 404 page when the project is unknown or the user is not a member of it.
+ * Reading the URL and the backend are request-time reads: the page must render this component inside a <Suspense>.
+ *
+ * @param props see {@link ProjectDetailsProps}
+ * @returns the project page content, with the tasks loaded in their own <Suspense>
+ */
 const ProjectDetails = async ({ params }: ProjectDetailsProps) => {
     const { projectId } = await params
     const project = await getProject(projectId)
