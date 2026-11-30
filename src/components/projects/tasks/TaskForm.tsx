@@ -6,6 +6,7 @@ import Button from '@/components/ui/Button'
 import MultiSelectField from '@/components/ui/MultiSelectField'
 import TextField from '@/components/ui/TextField'
 import { isBlank } from '@/lib/forms/isBlank'
+import { getTodayInputValue } from '@/lib/forms/today'
 import { STATUS_CLASSES, STATUS_LABELS } from '@/lib/tasks/labels'
 import { getDisplayName } from '@/lib/users/displayName'
 import type { TaskStatus, UserSummary } from '@/types'
@@ -48,6 +49,9 @@ const TaskForm = ({ action, projectId, taskId, people, initialValues = EMPTY_VAL
     const [title, setTitle] = useState<string>(initialValues.title)
     const [description, setDescription] = useState<string>(initialValues.description)
     const [dueDate, setDueDate] = useState<string>(initialValues.dueDate)
+    // No date in the past can be picked. When editing a task already overdue, its own date stays valid so it can be saved untouched.
+    const [today] = useState<string>(getTodayInputValue)
+    const earliestDate = initialValues.dueDate && initialValues.dueDate < today ? initialValues.dueDate : today
     const [assigneeIds, setAssigneeIds] = useState<string[]>(initialValues.assigneeIds)
     // The mockup marks the required fields with * on the creation form only, not on the edit one
     const required = taskId ? '' : '*'
@@ -65,7 +69,7 @@ const TaskForm = ({ action, projectId, taskId, people, initialValues = EMPTY_VAL
             {taskId && <input type="hidden" name="taskId" value={taskId} />}
             <TextField label={`Titre${required}`} name="title" type="text" value={title} onChange={setTitle} mutedValue />
             <TextField label={`Description${required}`} name="description" type="text" value={description} onChange={setDescription} mutedValue />
-            <TextField label={`Échéance${required}`} name="dueDate" type="date" value={dueDate} onChange={setDueDate} mutedValue />
+            <TextField label={`Échéance${required}`} name="dueDate" type="date" value={dueDate} onChange={setDueDate} mutedValue min={earliestDate} />
 
             {/* Dropdown with checkboxes: it sends one hidden "assigneeIds" input per person, read by the action with formData.getAll('assigneeIds') */}
             <MultiSelectField
