@@ -1,8 +1,12 @@
 import { getCurrentUser } from '@/lib/auth/currentUser'
 import { getDisplayName } from '@/lib/users/displayName'
 
-// "Bonjour Alice Dupont, ..." line under the dashboard title.
-// Reads the user at request time: must be rendered inside a <Suspense>.
+/**
+ * "Bonjour Alice Dupont, ..." line under the dashboard title.
+ * Async server component: it fetches the user on the server at request time, so it must be rendered inside a <Suspense>.
+ *
+ * @returns the greeting paragraph
+ */
 const Greeting = async () => {
     const user = await getCurrentUser()
 

@@ -2,14 +2,15 @@ import { getMonthGrid, groupTasksByDay } from '@/lib/tasks/calendar'
 import { STATUS_CLASSES, STATUS_LABELS } from '@/lib/tasks/labels'
 import type { ProjectTask } from '@/types'
 
+/** Props of {@link TaskCalendar}. */
 type TaskCalendarProps = {
-    // The tasks to show (already filtered by the search box and the status dropdown)
+    /** The tasks to show (already filtered by the search box and the status dropdown) */
     tasks: ProjectTask[]
-    // The current date, given by the server so that the month is the same on both sides
+    /** The current date, given by the server so that the month is the same on both sides */
     today: Date
 }
 
-// Full names (read by screen readers) and short names (shown) of the columns, Monday first
+/** Full names (read by screen readers) and short names (shown) of the columns, Monday first */
 const WEEKDAYS = [
     { long: 'lundi', short: 'Lun' },
     { long: 'mardi', short: 'Mar' },
@@ -20,8 +21,15 @@ const WEEKDAYS = [
     { long: 'dimanche', short: 'Dim' },
 ]
 
-// Calendar view of the project's tasks: one table for the current month, each task written in the cell of its due day.
-// Tasks without a due date, or due in another month, cannot sit in the grid: they are listed under it.
+/**
+ * Calendar view of the project's tasks: one table for the current month, each task written in the cell of its due day
+ * (colored by status), today's day highlighted.
+ * Tasks without a due date are listed under the grid ("Sans échéance"); tasks due in another month are only counted
+ * there, with a pointer to the "Liste" view.
+ *
+ * @param props see {@link TaskCalendarProps}
+ * @returns the month table and, when needed, the tasks that do not fit in it
+ */
 const TaskCalendar = ({ tasks, today }: TaskCalendarProps) => {
     const weeks = getMonthGrid(today)
     const tasksByDay = groupTasksByDay(tasks, today)

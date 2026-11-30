@@ -10,20 +10,32 @@ import { getDisplayName } from '@/lib/users/displayName'
 import { getInitials } from '@/lib/users/initials'
 import type { ProjectTask } from '@/types'
 
+/** State of the edit form before the first submit: no error message, no success yet. */
 const initialState: TaskFormState = { message: null, success: false }
 
+/** Classes of the small underlined text buttons ("Modifier", "Supprimer", "Annuler"). */
 const actionButtonClass = 'cursor-pointer text-xs text-neutral-grey-800 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark-orange'
 
+/** Props of {@link CommentEditForm}. */
 type CommentEditFormProps = {
+    /** The project of the task, sent in a hidden input. */
     projectId: string
+    /** The task the comment belongs to, sent in a hidden input. */
     taskId: string
+    /** The comment being edited. */
     comment: ProjectTask['comments'][number]
-    // Called when the comment is saved or when the user gives up
+    /** Called when the comment is saved or when the user gives up */
     onDone: () => void
 }
 
-// The field that replaces the text while a comment is edited. It is mounted only in edit mode,
-// so it always starts from the saved text.
+/**
+ * The field that replaces the text while a comment is edited, with "Enregistrer" and "Annuler" buttons.
+ * It is mounted only in edit mode, so it always starts from the saved text.
+ * "Enregistrer" stays disabled while the text is empty or unchanged.
+ *
+ * @param props see {@link CommentEditFormProps}
+ * @returns the edit form, with the error message of the action when it failed
+ */
 const CommentEditForm = ({ projectId, taskId, comment, onDone }: CommentEditFormProps) => {
     const [state, formAction, isPending] = useActionState(updateCommentAction, initialState)
     const [content, setContent] = useState<string>(comment.content)
@@ -65,16 +77,26 @@ const CommentEditForm = ({ projectId, taskId, comment, onDone }: CommentEditForm
     )
 }
 
+/** Props of {@link CommentItem}. */
 type CommentItemProps = {
+    /** The project of the task, needed by the edit and delete actions. */
     projectId: string
+    /** The task the comment belongs to. */
     taskId: string
+    /** The comment to show. */
     comment: ProjectTask['comments'][number]
-    // True when the logged-in user wrote this comment: only then are "Modifier" and "Supprimer" offered
+    /** True when the logged-in user wrote this comment: only then are "Modifier" and "Supprimer" offered */
     canManage: boolean
 }
 
-// One comment of a task: author, date and text. Its author can edit it in place or delete it (after a confirmation).
-// 'use client' because of the edit mode and the confirmation modal.
+/**
+ * One comment of a task: author, date and text, with "(modifié)" when it was edited.
+ * Its author can edit it in place or delete it (after a confirmation).
+ * 'use client' because of the edit mode and the confirmation modal.
+ *
+ * @param props see {@link CommentItemProps}
+ * @returns the comment (an `<li>`)
+ */
 const CommentItem = ({ projectId, taskId, comment, canManage }: CommentItemProps) => {
     const [isEditing, setIsEditing] = useState<boolean>(false)
     const [isDeleting, setIsDeleting] = useState<boolean>(false)

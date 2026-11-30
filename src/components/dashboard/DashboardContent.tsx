@@ -4,13 +4,20 @@ import ViewTabs from '@/components/dashboard/ViewTabs'
 import AssignedTasks from '@/components/tasks/AssignedTasks'
 import { getDashboardView } from '@/lib/dashboard/view'
 
+/** Props of {@link DashboardContent}. */
 type DashboardContentProps = {
-    // Query string of the page, e.g. { view: 'kanban' } for /dashboard?view=kanban
+    /** Query string of the page, e.g. { view: 'kanban' } for /dashboard?view=kanban */
     searchParams: Promise<{ view?: string }>
 }
 
-// Tabs + the view they select. Reading the URL's query string is a request-time read:
-// the page must render this component inside a <Suspense>.
+/**
+ * Tabs + the view they select (the list of assigned tasks, or the Kanban), each view with its own loading message.
+ * Async server component. Reading the URL's query string is a request-time read:
+ * the page must render this component inside a <Suspense>.
+ *
+ * @param props see {@link DashboardContentProps}
+ * @returns the "Liste / Kanban" tabs followed by the selected view
+ */
 const DashboardContent = async ({ searchParams }: DashboardContentProps) => {
     const { view: rawView } = await searchParams
     const view = getDashboardView(rawView)

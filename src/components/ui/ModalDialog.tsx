@@ -2,18 +2,24 @@
 
 import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from 'react'
 
+/** Props of {@link ModalDialog}. */
 type ModalDialogProps = {
+    /** Whether the window is shown (the parent owns this state) */
     isOpen: boolean
-    // Called for every way of closing: the cross, a click on the backdrop, the Escape key
+    /** Called for every way of closing: the cross, a click on the backdrop, the Escape key */
     onClose: () => void
-    // Heading shown at the top of the window (also its accessible name)
+    /** Heading shown at the top of the window (also its accessible name) */
     title: string
-    // Only mounted while the window is open, so a form inside always starts fresh
+    /** Only mounted while the window is open, so a form inside always starts fresh */
     children: ReactNode
 }
 
-// Makes sure the <dialog> is open AND modal (in the top layer, with its dimmed backdrop).
-// A dialog that is `open` but no longer modal looks like our bug: the backdrop is gone and the page behind is clickable.
+/**
+ * Makes sure the <dialog> is open AND modal (in the top layer, with its dimmed backdrop).
+ * A dialog that is `open` but no longer modal looks like our bug: the backdrop is gone and the page behind is clickable.
+ *
+ * @param dialog the `<dialog>` element to fix
+ */
 const ensureModal = (dialog: HTMLDialogElement): void => {
     if (!dialog.open) {
         dialog.showModal()
@@ -25,9 +31,15 @@ const ensureModal = (dialog: HTMLDialogElement): void => {
     }
 }
 
-// A modal window built on the native <dialog> element: the browser itself keeps the focus
-// inside the window, closes it with the Escape key and dims the page.
-// The parent owns the "open" state: this component only follows it.
+/**
+ * A modal window built on the native <dialog> element: the browser itself keeps the focus
+ * inside the window, closes it with the Escape key and dims the page.
+ * The parent owns the "open" state: this component only follows it.
+ * 'use client' because it drives the <dialog> element and listens to browser events.
+ *
+ * @param props see {@link ModalDialogProps}
+ * @returns the `<dialog>`: close button (cross), title and content
+ */
 const ModalDialog = ({ isOpen, onClose, title, children }: ModalDialogProps) => {
     const titleId = useId()
     const dialogRef = useRef<HTMLDialogElement>(null)
@@ -62,7 +74,7 @@ const ModalDialog = ({ isOpen, onClose, title, children }: ModalDialogProps) => 
         }
     }, [isOpen, onClose])
 
-    // A click on the dimmed area lands on the <dialog> itself (the white card is an inner element)
+    /** Closes the window on a click on the dimmed area: such a click lands on the <dialog> itself (the white card is an inner element) */
     const closeOnBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
         if (event.target === event.currentTarget) onClose()
     }

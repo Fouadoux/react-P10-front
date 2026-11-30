@@ -2,8 +2,15 @@ import { Suspense } from 'react'
 import CreateProjectModal from '@/components/projects/manage/CreateProjectModal'
 import ProjectsList from '@/components/projects/ProjectsList'
 
+/** Title of the browser tab for the projects page. */
 export const metadata = { title: 'Projets - Abricot' }
 
+/**
+ * The "Mes projets" page (/projects): title, "Créer un projet" button, then the user's projects,
+ * shown with a loading text while they are read from the backend.
+ *
+ * @returns the projects page content (inside the logged-in layout)
+ */
 export default function ProjectsPage() {
     return (
         <div className="flex flex-col gap-10 px-[137px] pb-12 pt-[76px]">

@@ -1,6 +1,12 @@
 import { Suspense } from 'react'
 import AccountDetails from '@/components/account/AccountDetails'
 
+/**
+ * The "Mon compte" page (/account): the user's details and the form to change them, shown with a loading text
+ * while the user is read from the backend.
+ *
+ * @returns the account page content (inside the logged-in layout)
+ */
 export default function AccountPage() {
     return (
         <div className="px-[100px] py-12">

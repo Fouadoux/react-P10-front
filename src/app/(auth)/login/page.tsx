@@ -3,9 +3,16 @@ import Logo from '@/components/ui/Logo'
 import TextLink from '@/components/ui/TextLink'
 import LoginForm from '@/components/auth/LoginForm'
 
+/** Title of the browser tab for the login page. */
 export const metadata = { title: 'Connexion - Abricot' }
 
-// Server component: static layout, only <LoginForm/> runs in the browser
+/**
+ * The "Connexion" page (/login): logo, login form, "Mot de passe oublié?" and "Créer un compte" links,
+ * with a photo in the background on large screens.
+ * Server component: static layout, only <LoginForm/> runs in the browser.
+ *
+ * @returns the whole login page (`<main>`)
+ */
 export default function LoginPage() {
     return (
         <main className="relative flex min-h-screen">

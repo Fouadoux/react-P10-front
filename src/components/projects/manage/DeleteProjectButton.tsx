@@ -4,12 +4,19 @@ import { useState } from 'react'
 import DeleteProjectModal from '@/components/projects/manage/DeleteProjectModal'
 import type { Project } from '@/types'
 
+/** Props of {@link DeleteProjectButton}. */
 type DeleteProjectButtonProps = {
+    /** The project to delete. */
     project: Project
 }
 
-// "Supprimer" button of the project page and the confirmation modal it opens.
-// 'use client' because it holds a state (is the modal open?) and reacts to a click.
+/**
+ * "Supprimer" button of the project page and the confirmation modal it opens.
+ * 'use client' because it holds a state (is the modal open?) and reacts to a click.
+ *
+ * @param props see {@link DeleteProjectButtonProps}
+ * @returns the button and its confirmation modal
+ */
 const DeleteProjectButton = ({ project }: DeleteProjectButtonProps) => {
     const [isOpen, setIsOpen] = useState<boolean>(false)
 

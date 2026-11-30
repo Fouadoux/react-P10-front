@@ -2,8 +2,12 @@ import AccountForm from '@/components/account/AccountForm'
 import { getCurrentUser } from '@/lib/auth/currentUser'
 import { getDisplayName } from '@/lib/users/displayName'
 
-// Card of the "Mon compte" page: title, the user's name, and (soon) the form to edit them.
-// Async server component: it reads the logged-in user at request time, so the page wraps it in a <Suspense>.
+/**
+ * Card of the "Mon compte" page: title, the user's name, and the form to edit their information.
+ * Async server component: it fetches the logged-in user on the server at request time, so the page wraps it in a <Suspense>.
+ *
+ * @returns the account card (a `<section>`), without the form when the session is no longer valid
+ */
 const AccountDetails = async () => {
     const user = await getCurrentUser()
 

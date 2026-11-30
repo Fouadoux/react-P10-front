@@ -5,13 +5,23 @@ import { redirect } from 'next/navigation'
 import { authFetch } from '@/lib/api/client'
 import type { CreateProjectData } from '@/types'
 
+/** State shared by the project forms (create, edit, delete, add or remove a contributor). */
 export type CreateProjectState = {
+    /** The error to show, or null when there is none. */
     message: string | null
-    // true once the project is created: the form uses it to close the modal
+    /** true once the action worked (e.g. the project is created): the form uses it to close the modal. */
     success: boolean
 }
 
-// Server Action: runs on the server when the "Créer un projet" form is submitted
+/**
+ * Server Action: runs on the server when the "Créer un projet" form is submitted. Creates the project
+ * (POST /projects) with its contributors, revalidates /projects, then redirects to the new project's page.
+ *
+ * @param _previousState the state of the previous submit (unused)
+ * @param formData the form fields `name`, `description` and `contributors` (emails separated by commas)
+ * @returns only on failure: `success: false` with the backend's validation errors (joined with ", ") or its message
+ * (on success redirect() ends the action)
+ */
 export const createProjectAction = async (_previousState: CreateProjectState, formData: FormData): Promise<CreateProjectState> => {
     const name = String(formData.get('name') ?? '')
     const description = String(formData.get('description') ?? '')
@@ -34,6 +44,15 @@ export const createProjectAction = async (_previousState: CreateProjectState, fo
     redirect(`/projects/${response.data.project.id}`)
 }
 
+/**
+ * Server Action: runs when the edit form of a project is submitted. Sends the new name and description
+ * (PUT /projects/:id), then revalidates the project page and /projects.
+ *
+ * @param _previousState the state of the previous submit (unused)
+ * @param formData the form fields `projectId`, `name` and `description`
+ * @returns `{ message: null, success: true }`, or `success: false` with the backend's validation errors
+ * (joined with ", ") or its message
+ */
 export const updateProjectAction = async (_previousState: CreateProjectState, formData: FormData): Promise<CreateProjectState> => {
     const name = String(formData.get('name') ?? '')
     const description = String(formData.get('description') ?? '')
@@ -54,6 +73,15 @@ export const updateProjectAction = async (_previousState: CreateProjectState, fo
     return { message: null, success: true }
 }
 
+/**
+ * Server Action: adds a contributor to a project by email (POST /projects/:id/contributors),
+ * then revalidates the project page.
+ *
+ * @param _previousState the state of the previous submit (unused)
+ * @param formData the form fields `projectId` and `email`
+ * @returns `{ message: null, success: true }`, or `success: false` with the backend's validation errors
+ * (joined with ", ") or its message
+ */
 export const addContributorAction = async (_previousState: CreateProjectState, formData: FormData): Promise<CreateProjectState> => {
     const email = String(formData.get('email') ?? '').trim()
     const projectId = String(formData.get('projectId') ?? '')
@@ -72,6 +100,15 @@ export const addContributorAction = async (_previousState: CreateProjectState, f
     return { message: null, success: true }
 }
 
+/**
+ * Server Action: removes a contributor from a project (DELETE /projects/:id/contributors/:userId),
+ * then revalidates the project page.
+ *
+ * @param _previousState the state of the previous submit (unused)
+ * @param formData the form fields `projectId` and `userId` (the contributor to remove)
+ * @returns `{ message: null, success: true }`, or `success: false` with the backend's validation errors
+ * (joined with ", ") or its message
+ */
 export const removeContributorAction = async (_previousState: CreateProjectState, formData: FormData): Promise<CreateProjectState> => {
     const userId = String(formData.get('userId') ?? '')
     const projectId = String(formData.get('projectId') ?? '')
@@ -89,7 +126,15 @@ export const removeContributorAction = async (_previousState: CreateProjectState
     return { message: null, success: true }
 }
 
-// Server Action: runs when the deletion of a project is confirmed
+/**
+ * Server Action: runs when the deletion of a project is confirmed. Deletes it (DELETE /projects/:id),
+ * revalidates /projects, then redirects there.
+ *
+ * @param _previousState the state of the previous submit (unused)
+ * @param formData the form field `projectId`
+ * @returns only on failure: `success: false` with the backend's validation errors (joined with ", ") or its message
+ * (on success redirect() ends the action)
+ */
 export const deleteProjectAction = async (_previousState: CreateProjectState, formData: FormData): Promise<CreateProjectState> => {
     const projectId = String(formData.get('projectId') ?? '')
 

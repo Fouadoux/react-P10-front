@@ -6,14 +6,25 @@ import Button from '@/components/ui/Button'
 import ModalDialog from '@/components/ui/ModalDialog'
 import type { Project } from '@/types'
 
+/** State of the form before the first submit: no error message, no success yet. */
 const initialState: CreateProjectState = { message: null, success: false }
 
+/** Props of {@link DeleteProjectForm}. */
 type DeleteProjectFormProps = {
+    /** The project to delete (its name is quoted in the warning). */
     project: Project
+    /** Closes the modal: called by "Annuler". */
     onClose: () => void
 }
 
-// The confirmation itself. It is a separate component so that its state starts fresh every time the modal opens.
+/**
+ * The confirmation itself: the warning text (its tasks and comments go too), "Annuler" and "Supprimer".
+ * Once the project is deleted, the action redirects to /projects.
+ * It is a separate component so that its state starts fresh every time the modal opens.
+ *
+ * @param props see {@link DeleteProjectFormProps}
+ * @returns the confirmation form, with the error message of the action when it failed
+ */
 const DeleteProjectForm = ({ project, onClose }: DeleteProjectFormProps) => {
     const [state, formAction, isPending] = useActionState(deleteProjectAction, initialState)
 
@@ -33,13 +44,22 @@ const DeleteProjectForm = ({ project, onClose }: DeleteProjectFormProps) => {
     )
 }
 
+/** Props of {@link DeleteProjectModal}. */
 type DeleteProjectModalProps = {
+    /** The project to delete. */
     project: Project
+    /** True while the modal is shown. */
     isOpen: boolean
+    /** Closes the modal. */
     onClose: () => void
 }
 
-// "Supprimer" confirmation modal of a project
+/**
+ * "Supprimer" confirmation modal of a project
+ *
+ * @param props see {@link DeleteProjectModalProps}
+ * @returns the modal, with the confirmation form inside
+ */
 const DeleteProjectModal = ({ project, isOpen, onClose }: DeleteProjectModalProps) => (
     <ModalDialog isOpen={isOpen} onClose={onClose} title="Supprimer le projet">
         <DeleteProjectForm project={project} onClose={onClose} />

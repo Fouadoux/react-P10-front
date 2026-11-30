@@ -4,12 +4,19 @@ import { useState } from 'react'
 import AiTasksPanel from '@/components/projects/ai/AiTasksPanel'
 import ModalDialog from '@/components/ui/ModalDialog'
 
+/** Props of {@link AiTasksButton}. */
 type AiTasksButtonProps = {
+    /** The project the generated tasks are added to. */
     projectId: string
 }
 
-// "IA" button of the project page (orange, with a sparkle) and the modal it opens.
-// 'use client' because it holds a state (is the modal open?) and reacts to a click.
+/**
+ * "IA" button of the project page (orange, with a sparkle) and the modal it opens.
+ * 'use client' because it holds a state (is the modal open?) and reacts to a click.
+ *
+ * @param props see {@link AiTasksButtonProps}
+ * @returns the button and its modal
+ */
 const AiTasksButton = ({ projectId }: AiTasksButtonProps) => {
     const [isOpen, setIsOpen] = useState<boolean>(false)
     // The mockup renames the modal "Vos tâches..." once the list of generated tasks is on screen

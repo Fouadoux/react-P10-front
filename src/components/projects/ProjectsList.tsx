@@ -2,8 +2,12 @@ import ProjectCard from '@/components/projects/ProjectCard'
 import { getProjects, getProjectTasks } from '@/lib/projects/api'
 import { getProjectProgress } from '@/lib/projects/progress'
 
-// Grid of the user's projects, each with its progress.
-// Must be rendered inside a <Suspense> (it reads the session cookie at request time).
+/**
+ * Grid of the user's projects, each with its progress. Fetches the projects and their tasks on the server.
+ * Must be rendered inside a <Suspense> (it reads the session cookie at request time).
+ *
+ * @returns the grid of project cards, or a message when the user has no project
+ */
 const ProjectsList = async () => {
     const projects = await getProjects()
     // One request per project, all at once; taskLists[i] holds the tasks of projects[i]

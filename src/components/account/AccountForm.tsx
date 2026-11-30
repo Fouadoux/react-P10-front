@@ -8,14 +8,23 @@ import { isBlank } from '@/lib/forms/isBlank'
 import { splitName } from '@/lib/users/splitName'
 import type { User } from '@/types'
 
+/** State of the form before the first submit: no message, nothing saved yet. */
 const initialState: AccountFormState = { message: null, success: false }
 
+/** Props of {@link AccountForm}. */
 type AccountFormProps = {
+    /** The logged-in user: their name and email fill the fields at first. */
     user: User
 }
 
-// Form of the "Mon compte" page: first name, last name, email, and an optional password change.
-// 'use client' because it holds the typed values and reacts to the result of the Server Action.
+/**
+ * Form of the "Mon compte" page: first name, last name, email, and an optional password change.
+ * The submit button stays disabled until something changed (and the current password is typed when a new one is).
+ * 'use client' because it holds the typed values and reacts to the result of the Server Action.
+ *
+ * @param props see {@link AccountFormProps}
+ * @returns the account form, with its error or success message
+ */
 const AccountForm = ({ user }: AccountFormProps) => {
     const [state, formAction, isPending] = useActionState(updateAccountAction, initialState)
     // The backend stores one name: splitName cuts it into the two fields of the mockup
