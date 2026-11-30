@@ -61,7 +61,13 @@ const TaskCalendar = ({ tasks, today }: TaskCalendarProps) => {
                     ))}
                 </ul>
             </div>
-            <div className="overflow-x-auto rounded-[10px] border border-neutral-grey-200">
+            {/* On a narrow screen the grid scrolls sideways: the zone takes the focus so it can be scrolled with the arrow keys */}
+            <div
+                tabIndex={0}
+                role="region"
+                aria-label={`Calendrier de ${monthLabel}`}
+                className="overflow-x-auto rounded-[10px] border border-neutral-grey-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark-orange"
+            >
                 <table className="w-full min-w-[720px] table-fixed border-collapse">
                     {/* The visible title is the <h3> above; the caption names the table for screen readers */}
                     <caption className="sr-only">Échéances de {monthLabel}</caption>

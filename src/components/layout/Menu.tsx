@@ -94,7 +94,8 @@ const Menu = ({ initials }: MenuProps) => {
                     type="button"
                     aria-haspopup="menu"
                     aria-expanded={open}
-                    aria-label="Menu du compte"
+                    // The name starts with the visible initials (WCAG 2.5.3: the visible text must be part of the accessible name)
+                    aria-label={`${initials}, menu du compte`}
                     onClick={() => setOpen(prev => !prev)}
                     className={`flex size-16.25 cursor-pointer items-center justify-center rounded-full text-sm uppercase tracking-[0.28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark-orange ${isAccountPage ? 'bg-brand-dark-orange text-neutral-white' : 'bg-brand-light-orange text-neutral-grey-950'}`}
                 >

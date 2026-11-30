@@ -26,7 +26,7 @@ const ProjectCard = ({ project, progress }: ProjectCardProps) => {
     return (
         <article className="relative flex min-h-[351px] flex-col justify-between gap-6 rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-[34px] py-[30px]">
             <div className="flex flex-col gap-2">
-                <h3 className="font-heading text-lg font-semibold leading-[1.25] text-neutral-grey-800">
+                <h2 className="font-heading text-lg font-semibold leading-[1.25] text-neutral-grey-800">
                     {/* Stretched link: the whole card is clickable, but only the title is read as a link */}
                     <Link
                         href={`/projects/${project.id}`}
@@ -34,7 +34,7 @@ const ProjectCard = ({ project, progress }: ProjectCardProps) => {
                     >
                         {project.name}
                     </Link>
-                </h3>
+                </h2>
                 {project.description && <p className="line-clamp-2 text-sm leading-[17px] text-neutral-grey-500">{project.description}</p>}
             </div>
 

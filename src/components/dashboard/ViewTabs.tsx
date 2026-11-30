@@ -41,7 +41,7 @@ const ViewTabs = ({ activeView }: ViewTabsProps) => (
                     aria-current={isActive ? 'page' : undefined}
                     className={`flex items-center gap-2 rounded-[6px] px-4 py-3 text-sm text-brand-dark-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark-orange ${isActive ? 'bg-brand-light-orange' : 'bg-neutral-white'}`}
                 >
-                    <Image src={icon} alt="" width={16} height={16} />
+                    <Image src={icon} alt="" width={16} height={16} className="size-4 shrink-0" />
                     {label}
                 </Link>
             )
