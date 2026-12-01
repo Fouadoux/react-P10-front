@@ -6,7 +6,7 @@ import CreateProjectModal from '@/components/projects/manage/CreateProjectModal'
 /** Props of {@link DashboardPage}, given by Next. */
 type DashboardPageProps = {
     /** Query string of the URL, e.g. `{ view: 'kanban' }` for /dashboard?view=kanban (the selected tab). */
-    searchParams: Promise<{ view?: string }>
+    searchParams: Promise<{ view?: string; month?: string }>
 }
 
 /**
