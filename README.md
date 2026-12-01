@@ -131,7 +131,7 @@ Le texte de l'utilisateur est traité comme une donnée et non comme une consign
 
 ## Accessibilité
 
-Le projet vise WCAG 2.1 niveau AA : modales basées sur `<dialog>` (focus et touche Échap gérés par le navigateur), champs avec libellés, messages d'erreur annoncés (`role="alert"`), navigation au clavier avec focus visible, textes alternatifs, autocomplétion des champs de compte, glisser-déposer du Kanban utilisable au clavier avec des annonces vocales en français (tâche saisie, colonne survolée, tâche déplacée ou déplacement annulé). Un audit complet reste à faire (voir ci-dessous).
+Le projet vise WCAG 2.1 niveau AA : modales basées sur `<dialog>` (focus et touche Échap gérés par le navigateur), champs avec libellés, messages d'erreur annoncés (`role="alert"`), navigation au clavier avec focus visible, textes alternatifs, autocomplétion des champs de compte, glisser-déposer du Kanban utilisable au clavier avec des annonces vocales en français (tâche saisie, colonne survolée, tâche déplacée ou déplacement annulé). Un audit axe-core de toutes les pages (à 375, 768 et 1440 px) ne relève plus que le contraste de l'orange de la marque (voir « Écarts avec la maquette »).
 
 ## Écarts avec la maquette
 
@@ -142,6 +142,7 @@ L'interface suit la maquette Figma le plus fidèlement possible (polices Manrope
 | Maquette | Site | Pourquoi |
 | --- | --- | --- |
 | Un seul champ « Mot de passe » dans « Mon compte » | Deux champs : mot de passe actuel et nouveau | Le back-end (`PUT /auth/password`) exige les deux. |
+| Lien « Mot de passe oublié ? » sur la page de connexion | Le lien est affiché comme dans la maquette, mais ne renvoie sur rien : il mène à `/forgot-password`, qui affiche la page 404 | Le back-end n'a aucune route de réinitialisation du mot de passe (ni envoi d'e-mail, ni jeton de réinitialisation) : `PUT /auth/password` demande d'être connecté et de connaître le mot de passe actuel. |
 | « Contributeurs » d'un nouveau projet : menu pour choisir des collaborateurs | Champ texte d'e-mails séparés par des virgules | Aucune route du back-end ne liste les utilisateurs : les contributeurs sont retrouvés par e-mail. Un menu « Choisir… » tromperait l'utilisateur. |
 | « Modifier un projet » : un seul bouton « Enregistrer » pour tout | Titre et description enregistrés par le bouton ; ajouter ou retirer un contributeur est enregistré tout de suite | Les contributeurs ont leurs propres routes (`POST` et `DELETE`), séparées de la modification du projet. |
 | Champ « Échéance » avec une icône calendrier | Sélecteur de date natif du navigateur (« jj/mm/aaaa ») | Le sélecteur natif est accessible et gère le clavier ; il n'est pas stylable. |
@@ -170,17 +171,3 @@ L'interface suit la maquette Figma le plus fidèlement possible (polices Manrope
 - **Cartes de la liste IA** : la maquette n'affiche ni statut ni échéance. La ligne « Statut · Échéance » est conservée, parce que l'échéance doit être renseignée à la relecture.
 - **Largeurs fixes des boutons** : un libellé plus long ou traduit déborderait.
 - **États absents de la maquette** : erreur, chargement, liste vide, survol et focus. Ils ont été décidés sans maquette.
-
-### Non vérifié
-
-Le survol, le focus, et la liste de tâches générées par l'IA affichée à l'écran (elle demande une vraie génération).
-
-## Ce qu'il reste à faire
-
-- [x] **Vue Calendrier** de la page projet, sur le mois en cours (sans maquette de la vue). Les tâches sans échéance et celles d'un autre mois sont signalées sous la grille ; la navigation vers un autre mois n'existe pas.
-- [x] **Responsive** (ordinateur, tablette, mobile) : vérifié à 320, 375, 768, 1024 et 1440 px.
-- [ ] **Audit d'accessibilité** : passer le plugin WAVE ; seules les erreurs de contraste de l'orange de la marque doivent rester (voir « Écarts avec la maquette »). À vérifier aussi : gestion du focus dans les modales imbriquées, bouton grisé qui n'explique pas pourquoi.
-- [ ] **Tester dans le navigateur** la page « Mon compte » et la génération par IA avec un vrai fournisseur.
-- [ ] Le lien « Mot de passe oublié ? » de la page de connexion mène à `/forgot-password`, qui n'existe pas.
-- [ ] Supprimer `public/images/login-cover.jpg`, qui n'est plus utilisée.
-- [ ] Facultatif : filtres supplémentaires (assigné à, date d'échéance), tests automatisés.
