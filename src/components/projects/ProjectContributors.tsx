@@ -2,17 +2,25 @@ import type { Project } from '@/types'
 import { getInitials } from '@/lib/users/initials'
 import { getDisplayName } from '@/lib/users/displayName'
 
+/** Props of {@link ProjectContributors}. */
 type ProjectContributorsProps = {
+    /** The project whose owner and members are listed. */
     project: Project
 }
 
-// Grey bar under the header: "Contributeurs, 3 personnes" and one chip per person (the owner first)
+/**
+ * Grey bar under the header: "Contributeurs, 3 personnes" and one chip per person (the owner first,
+ * with a "Propriétaire" tag).
+ *
+ * @param props see {@link ProjectContributorsProps}
+ * @returns the contributors bar (a `<section>`)
+ */
 const ProjectContributors = ({ project }: ProjectContributorsProps) => {
     const otherMembers = project.members.filter(member => member.userId !== project.ownerId)
     const peopleCount = otherMembers.length + 1
 
     return (
-        <section aria-label="Contributeurs" className="flex flex-wrap items-center justify-between gap-4 rounded-[10px] bg-neutral-grey-200/60 px-[40px] py-5">
+        <section aria-label="Contributeurs" className="flex flex-wrap items-center justify-between gap-4 rounded-[10px] bg-neutral-grey-200/60 px-5 py-5 md:px-[40px]">
             <h2 className="flex items-baseline gap-2 font-heading text-lg font-semibold text-neutral-grey-800">
                 Contributeurs
                 <span className="font-body text-base font-normal text-neutral-grey-500">{peopleCount} {peopleCount > 1 ? 'personnes' : 'personne'}</span>

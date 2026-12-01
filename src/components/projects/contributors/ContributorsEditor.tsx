@@ -5,12 +5,19 @@ import RemoveContributorForm from '@/components/projects/contributors/RemoveCont
 import { getDisplayName } from '@/lib/users/displayName'
 import type { Project } from '@/types'
 
+/** Props of {@link ContributorsEditor}. */
 type ContributorsEditorProps = {
+    /** The project being edited. */
     project: Project
 }
 
-// "Contributeurs" section of the "Modifier un projet" modal: who is in the project (with a "Retirer"
-// button for everyone but the owner) and a field to add someone by email
+/**
+ * "Contributeurs" section of the "Modifier un projet" modal: who is in the project (with a "Retirer"
+ * button for everyone but the owner) and a field to add someone by email
+ *
+ * @param props see {@link ContributorsEditorProps}
+ * @returns the contributors section (a `<section>`)
+ */
 const ContributorsEditor = ({ project }: ContributorsEditorProps) => {
     const otherMembers = project.members.filter(member => member.userId !== project.ownerId)
 

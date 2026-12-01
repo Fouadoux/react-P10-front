@@ -4,17 +4,26 @@ import { useActionState, useState } from 'react'
 import { addContributorAction, type CreateProjectState } from '@/app/actions/projects'
 import TextField from '@/components/ui/TextField'
 
+/** State of the form before the first submit: no error message, no success yet. */
 const initialState: CreateProjectState = { message: null, success: false }
 
+/** Props of {@link AddContributorForm}. */
 type AddContributorFormProps = {
+    /** The project the person is added to, sent in a hidden input. */
     projectId: string
 }
 
-// Email field and "Ajouter" button: adds one person to the project
+/**
+ * Email field and "Ajouter" button: adds one person to the project.
+ * Client component: it holds the typed email and the pending/error state.
+ *
+ * @param props see {@link AddContributorFormProps}
+ * @returns the add form, with the error message of the action when it failed
+ */
 const AddContributorForm = ({ projectId }: AddContributorFormProps) => {
     const [email, setEmail] = useState<string>('')
 
-    // Empty the field once the person is added (kept after a failure, so the user can fix a typo)
+    /** Empty the field once the person is added (kept after a failure, so the user can fix a typo) */
     const addAndClear = async (previousState: CreateProjectState, formData: FormData): Promise<CreateProjectState> => {
         const result = await addContributorAction(previousState, formData)
         if (result.success) setEmail('')

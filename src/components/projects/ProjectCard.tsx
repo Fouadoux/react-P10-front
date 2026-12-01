@@ -3,21 +3,30 @@ import Link from 'next/link'
 import type { Project } from '@/types'
 import { getInitials } from '@/lib/users/initials'
 
+/** Props of {@link ProjectCard}. */
 type ProjectCardProps = {
+    /** The project to show, as returned by GET /projects. */
     project: Project;
+    /** How many of the project's tasks are done, as computed by getProjectProgress. */
     progress: { done: number; total: number; percent: number }
 }
 
-// A project of the "Mes projets" page: name, description, progress bar and team.
-// Sizes come from the mockup: 380x351 card, 34px/30px padding, blocks spaced by 56px.
+/**
+ * A project of the "Mes projets" page: name, description, progress bar and team.
+ * Sizes come from the mockup: 380x351 card, 34px/30px padding, blocks spaced by 56px.
+ * The whole card links to the project page.
+ *
+ * @param props see {@link ProjectCardProps}
+ * @returns the project card (an `<article>`)
+ */
 const ProjectCard = ({ project, progress }: ProjectCardProps) => {
     // The owner is shown first with a "Propriétaire" tag; the other members follow
     const otherMembers = project.members.filter(member => member.userId !== project.ownerId)
 
     return (
-        <article className="relative flex min-h-[351px] flex-col justify-between gap-6 rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-[34px] py-[30px]">
+        <article className="relative flex flex-col justify-between gap-6 rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-6 py-6 md:min-h-[351px] md:px-[34px] md:py-[30px]">
             <div className="flex flex-col gap-2">
-                <h3 className="font-heading text-lg font-semibold leading-[1.25] text-neutral-grey-800">
+                <h2 className="font-heading text-lg font-semibold leading-[1.25] text-neutral-grey-800">
                     {/* Stretched link: the whole card is clickable, but only the title is read as a link */}
                     <Link
                         href={`/projects/${project.id}`}
@@ -25,7 +34,7 @@ const ProjectCard = ({ project, progress }: ProjectCardProps) => {
                     >
                         {project.name}
                     </Link>
-                </h3>
+                </h2>
                 {project.description && <p className="line-clamp-2 text-sm leading-[17px] text-neutral-grey-500">{project.description}</p>}
             </div>
 

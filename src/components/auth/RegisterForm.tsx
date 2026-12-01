@@ -6,9 +6,16 @@ import { registerAction, type RegisterState} from '@/app/actions/auth';
 import TextField from '@/components/ui/TextField';
 import Button from '@/components/ui/Button';
 
+/** State of the form before the first submit: no error message. */
 const initialState: RegisterState = { message: null }
 
 
+/**
+ * Sign-up form: email and password, sent to the register Server Action, which opens the dashboard on success.
+ * Client component: it holds the typed values and the pending/error state of the Server Action.
+ *
+ * @returns the sign-up form, with the error message of a failed attempt
+ */
 const RegisterForm = () => {
     const [state, formAction, isPending] = useActionState(registerAction, initialState)
     const [email, setEmail] = useState('')

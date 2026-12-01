@@ -4,19 +4,28 @@ import { Draggable, Droppable } from '@hello-pangea/dnd'
 import KanbanCard from '@/components/tasks/KanbanCard'
 import type { Task, TaskStatus } from '@/types'
 
+/** Props of {@link KanbanColumn}. */
 type KanbanColumnProps = {
-    // Status given to a task dropped here (it is also the id of the drop zone)
+    /** Status given to a task dropped here (it is also the id of the drop zone) */
     status: TaskStatus
+    /** Heading of the column ("À faire", "En cours", "Terminées") */
     title: string
+    /** The tasks of the column, in display order (their count is shown next to the title) */
     tasks: Task[]
-    // True while a task from this very column is being dragged: dropping it back here would change nothing
+    /** True while a task from this very column is being dragged: dropping it back here would change nothing */
     isDropDisabled: boolean
 }
 
-// One column of the Kanban: a drop zone (Droppable) that holds draggable task cards (Draggable).
-// The whole card is the drag handle (mouse, finger, or Space then the arrow keys); the "Voir" link inside stays clickable.
-// The library gives each element props to spread on it (innerRef, droppableProps, draggableProps, dragHandleProps):
-// it uses them to measure the elements and to move them while dragging.
+/**
+ * One column of the Kanban: a drop zone (Droppable) that holds draggable task cards (Draggable).
+ * The whole card is the drag handle (mouse, finger, or Space then the arrow keys); the "Voir" link inside stays clickable.
+ * The library gives each element props to spread on it (innerRef, droppableProps, draggableProps, dragHandleProps):
+ * it uses them to measure the elements and to move them while dragging.
+ * The drop zone turns light orange while a card is dragged over it.
+ *
+ * @param props see {@link KanbanColumnProps}
+ * @returns the column (a `<section>`): title, task count and the list of cards
+ */
 const KanbanColumn = ({ status, title, tasks, isDropDisabled }: KanbanColumnProps) => {
     return (
         <section className="flex flex-col gap-8 rounded-[10px] border border-neutral-grey-200 bg-neutral-white p-6">

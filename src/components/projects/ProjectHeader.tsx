@@ -5,11 +5,19 @@ import DeleteProjectButton from '@/components/projects/manage/DeleteProjectButto
 import EditProjectModal from '@/components/projects/manage/EditProjectModal'
 import type { Project } from '@/types'
 
+/** Props of {@link ProjectHeader}. */
 type ProjectHeaderProps = {
+    /** The project shown on the page. */
     project: Project
 }
 
-// Top of the project page: back button, name and description
+/**
+ * Top of the project page: back button, name and description, the edit and delete buttons (admins only),
+ * and the "create a task" and AI buttons.
+ *
+ * @param props see {@link ProjectHeaderProps}
+ * @returns the page header (a `<header>`)
+ */
 const ProjectHeader = ({project}: ProjectHeaderProps) => (
     <header className="flex flex-wrap items-start justify-between gap-6">
         <div className="flex items-start gap-4">

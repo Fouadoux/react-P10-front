@@ -3,9 +3,16 @@ import Logo from '@/components/ui/Logo'
 import TextLink from '@/components/ui/TextLink'
 import RegisterForm from '@/components/auth/RegisterForm'
 
+/** Title of the browser tab for the registration page. */
 export const metadata = { title: 'Inscription - Abricot' }
 
-// Server component: static layout, only <RegisterForm/> runs in the browser
+/**
+ * The "Inscription" page (/register): logo, registration form and "Se connecter" link,
+ * with a photo in the background on large screens.
+ * Server component: static layout, only <RegisterForm/> runs in the browser.
+ *
+ * @returns the whole registration page (`<main>`)
+ */
 export default function RegisterPage() {
     return (
         <main className="relative flex min-h-screen">
@@ -22,7 +29,7 @@ export default function RegisterPage() {
             </section>
             {/* The photo is the background of the whole page; the form section above covers its left part */}
             <div className="absolute inset-0 hidden lg:block">
-                <Image src="/images/register-cover.png" alt="" fill sizes="100vw" className="object-cover" priority />
+                <Image src="/images/register-cover.png" alt="" fill sizes="(min-width: 1024px) 100vw, 1px" className="object-cover" priority />
             </div>
         </main>
     )

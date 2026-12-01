@@ -2,10 +2,19 @@ import type { Task } from '@/types';
 import { formatDueDate } from '@/lib/tasks/labels';
 import Image from 'next/image';
 
+/** Props of {@link TaskMeta}. */
 type TaskMetaProps = {
+    /** The task whose project, due date and comments are shown. */
     task: Task;
 }
 
+/**
+ * The small grey line under a task: project name, due date ("Inconnue" when there is none) and number of comments,
+ * each with its icon, separated by "|".
+ *
+ * @param props see {@link TaskMetaProps}
+ * @returns the line, as a `<p>`
+ */
 const TaskMeta = ({task}: TaskMetaProps) => {
     return (
 

@@ -6,20 +6,27 @@ import { formatDueDate, STATUS_CLASSES, STATUS_LABELS } from '@/lib/tasks/labels
 import { getDisplayName } from '@/lib/users/displayName'
 import { getInitials } from '@/lib/users/initials'
 
+/** Props of {@link ProjectTaskCard}. */
 type ProjectTaskCardProps = {
+    /** The task to show, as returned by GET /projects/:id/tasks. */
     task: ProjectTask
-    // The members of the project (needed by the edit modal of the "…" menu)
+    /** The members of the project (needed by the edit modal of the "…" menu) */
     people: UserSummary[]
-    // The logged-in user (null if unknown), to know which comments they can edit
+    /** The logged-in user (null if unknown), to know which comments they can edit */
     currentUserId: string | null
 }
 
-// A task of the project page: title and status badge, description, due date, assignees, number of comments,
-// and the "…" menu (edit, delete)
+/**
+ * A task of the project page: title and status badge, description, due date, assignees, number of comments,
+ * and the "…" menu (edit, delete)
+ *
+ * @param props see {@link ProjectTaskCardProps}
+ * @returns the task card (an `<article>`), with its comments accordion at the bottom
+ */
 const ProjectTaskCard = ({ task, people, currentUserId }: ProjectTaskCardProps) => {
     return (
-        <article className="relative flex flex-col gap-6 rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-8 pt-8">
-            <div className="absolute right-8 top-8">
+        <article className="relative flex flex-col gap-6 rounded-[10px] border border-neutral-grey-200 bg-neutral-white px-5 pt-6 md:px-8 md:pt-8">
+            <div className="absolute right-5 top-6 md:right-8 md:top-8">
                 <TaskMenu task={task} people={people} />
             </div>
             <div className="flex flex-col gap-4 pr-16">

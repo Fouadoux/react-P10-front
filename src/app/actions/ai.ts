@@ -7,20 +7,40 @@ import { parseDraftTasks, parseGeneratedTasks, type DraftTask } from '@/lib/ai/s
 import { isBlank } from '@/lib/forms/isBlank'
 import { getProject, getProjectTasks } from '@/lib/projects/api'
 
-// What the user may type: longer texts cost tokens for nothing
+/** Maximum length of what the user may type: longer texts cost tokens for nothing. */
 const MAX_REQUEST_LENGTH = 4000
 
+/** What the "IA" modal shows after a generation. */
 export type GenerateTasksState = {
+    /** The error to show, or null when the generation worked. */
     message: string | null
-    // Short sentence from the AI for the cases without tasks (vague or off-topic request...)
+    /** Short sentence from the AI for the cases without tasks (vague or off-topic request...). */
     notice: string | null
-    // The tasks to add to the review list; null when the generation failed (the current list is kept)
+    /** The tasks to add to the review list; null when the generation failed (the current list is kept). */
     tasks: DraftTask[] | null
 }
 
+/**
+ * Builds the state of a failed generation: the error message, no notice, no tasks.
+ *
+ * @param message the error to show in the modal
+ * @returns the failure state
+ * @example
+ * generationFailure('Trop long') // { message: 'Trop long', notice: null, tasks: null }
+ */
 const generationFailure = (message: string): GenerateTasksState => ({ message, notice: null, tasks: null })
 
-// Server Action: asks the AI for tasks from the text typed in the project's "IA" modal
+/**
+ * Server Action: asks the AI for tasks from the text typed in the project's "IA" modal.
+ * Checks the text, reads the project (GET /projects/:id, which is also the access check) and its tasks
+ * (GET /projects/:id/tasks), sends them with today's date to the AI provider, then checks its answer.
+ * Nothing is created or revalidated here: the tasks only go to the review list.
+ *
+ * @param _previousState the state of the previous generation (unused)
+ * @param formData the form fields `projectId` and `prompt` (the text typed by the user)
+ * @returns `{ message: null, notice, tasks }` with each task given a random id for the review list,
+ * or a failure state (`tasks: null`) with the error message
+ */
 export const generateTasksAction = async (_previousState: GenerateTasksState, formData: FormData): Promise<GenerateTasksState> => {
     const projectId = String(formData.get('projectId') ?? '')
     const request = String(formData.get('prompt') ?? '').trim()
@@ -58,14 +78,26 @@ export const generateTasksAction = async (_previousState: GenerateTasksState, fo
     }
 }
 
+/** What the review list shows after a click on "+ Ajouter les tâches". */
 export type AddTasksState = {
+    /** The error to show, or null when every task was created. */
     message: string | null
+    /** true when every task was created. */
     success: boolean
-    // Ids of the review-list tasks that were created: the list removes them (a retry must not create them twice)
+    /** Ids of the review-list tasks that were created: the list removes them (a retry must not create them twice). */
     createdIds: string[]
 }
 
-// Server Action: creates in the project the tasks of the review list, one by one
+/**
+ * Server Action: creates in the project the tasks of the review list, one by one, through {@link createTaskAction}
+ * (POST /projects/:id/tasks, then PUT for a status other than TODO; it revalidates the project page).
+ * The tasks sent by the browser are checked again before anything is created.
+ *
+ * @param _previousState the state of the previous submit (unused)
+ * @param formData the form fields `projectId` and `tasks` (the review list as JSON)
+ * @returns `{ message: null, success: true, createdIds }` when all were created; otherwise `success: false`
+ * with a message (unreadable or invalid tasks, or how many failed with the first error) and the ids that were created
+ */
 export const addGeneratedTasksAction = async (_previousState: AddTasksState, formData: FormData): Promise<AddTasksState> => {
     const projectId = String(formData.get('projectId') ?? '')
 
