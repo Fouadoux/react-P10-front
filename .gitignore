@@ -44,3 +44,6 @@ next-env.d.ts
 
 # IDE
 .idea/
+
+# personal notes on the AI model tests (the rest of docs/ is published)
+docs/ai-tests.md
