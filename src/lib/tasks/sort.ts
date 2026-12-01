@@ -48,3 +48,15 @@ export const sortByStatusThenDueDate = <T extends { status: TaskStatus; dueDate:
 export const sortByPriority = <T extends { priority: TaskPriority }>(tasks: T[]): T[] => {
     return [...tasks].sort((a, b) => PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority])
 }
+
+/**
+ * Sorts tasks by due date: the closest first, the tasks without due date last.
+ * Used inside each Kanban column. The received array is left untouched.
+ *
+ * @param tasks the tasks to sort
+ * @returns a new sorted array
+ */
+export const sortByDueDate = <T extends { dueDate: string | null }>(tasks: T[]): T[] => {
+    // a - b: the closest date has the smallest number, so it comes first
+    return [...tasks].sort((a,b)=>getDueTime(a.dueDate) - getDueTime(b.dueDate))
+}

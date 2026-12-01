@@ -5,6 +5,7 @@ import { startTransition, useOptimistic, useState } from 'react'
 import { updateTaskStatusAction } from '@/app/actions/tasks'
 import KanbanColumn from '@/components/dashboard/KanbanColumn'
 import { groupTasksByStatus } from '@/lib/tasks/groups'
+import { sortByDueDate } from '@/lib/tasks/sort'
 import type { Task, TaskStatus } from '@/types'
 
 /** The three columns, left to right. The id of a column is the status given to the tasks dropped in it. */
@@ -60,7 +61,9 @@ const KanbanDragBoard = ({ tasks }: KanbanDragBoardProps) => {
         (current: Task[], move: { id: string; status: TaskStatus }) =>
             current.map((t) => (t.id === move.id ? { ...t, status: move.status } : t)),
     )
-    const columns = groupTasksByStatus(afficher)
+    // Sorted before being split into columns: each column keeps this order, so its cards go from the closest due date to the farthest.
+    // A dropped card therefore lands at the place of its due date, not where the mouse released it.
+    const columns = groupTasksByStatus(sortByDueDate(afficher))
 
     // The `provided.announce` calls below are the texts read aloud by screen readers during a drag.
     // They replace the library's default messages (in English).
